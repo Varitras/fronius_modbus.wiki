@@ -72,6 +72,7 @@ concern, set the entry up with a host name.
 | Host | - | The inverter's IP address or host name. |
 | Web API access role | Customer | *Customer*, *Technician (adds the export limit control)* or *Without the web API (Modbus only)*. See [[Web API]]. |
 | Update interval (seconds) | 10 | The Modbus poll. Minimum 5. |
+| Grid meter power update interval (seconds, 0 = with the update interval) | 0 | Reads the primary meter's power on its own, 1 to 60 s and shorter than the update interval; 0 leaves it to the Modbus poll. See [[How Data Updates]]. |
 | Web API update interval (seconds) | 60 | The Web API poll, separate from the Modbus poll. 5 to 3600. |
 | Modbus IP restriction | Keep the inverter's setting | What the integration does with the inverter's *Restrict Control* setting whenever it writes the Modbus settings (see below). |
 
@@ -101,7 +102,7 @@ nothing is written, so the choice has no effect.
 
 ## Configure and Reconfigure
 
-Both change the settings of the setup: host, role, the two intervals and the
+Both change the settings of the setup: host, role, the intervals and the
 Modbus IP restriction. Both check that the inverter answers before the change
 is saved, and both refuse a host another entry already serves.
 

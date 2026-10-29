@@ -1,17 +1,28 @@
 # How Data Updates
 
-## Two polls
+## The polls
 
 | Poll | Default | Range | What it reads |
 |---|---|---|---|
 | Modbus | every 10 s | from 5 s | The inverter, its smart meters and the battery, over the SunSpec models the integration found at setup. |
+| Grid meter power | off | 1 - 60 s | The total power of the primary meter alone (W, with the phase powers in the same read), for a battery control that follows feed-in and draw. Every other value stays on the Modbus poll. |
 | Web API | every 60 s | 5 - 3600 s | Without a login: the inverter's component endpoint, its active events (the event log every 5 minutes) and, with a battery, the battery's identity. With a login also the battery settings, the Modbus service settings, the Solar API switch and the export limit. |
 
-Set both under *Configure* (see [[Installation and Setup]]). The two polls run
+Set them under *Configure* (see [[Installation and Setup]]). The polls run
 independently: a slow or unreachable Web API does not hold up the Modbus
 entities, and the web values keep updating while Modbus is down. A value from
 both, such as the throttle reason, follows the web poll and can trail a change
 by up to the web interval.
+
+With the grid meter power poll on, the primary meter's *Power* sensor shows
+the fast poll's reading; its entity id and history stay. The interval has to
+be shorter than the update interval. When a fast read fails, it shows the
+Modbus poll's reading, and it is unavailable only when the
+Modbus poll could not read the meter. Load and grid status stay on the Modbus
+poll, since they combine the meter with the inverter of the same poll. Every
+change of the sensor is recorded, so at 1 s it grows the database noticeably;
+to keep it out of the history, exclude it in the
+[recorder](https://www.home-assistant.io/integrations/recorder/) settings.
 
 ## Finding the register map
 

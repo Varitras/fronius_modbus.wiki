@@ -12,6 +12,7 @@
 | Unsupported hardware. See logs. | The device's SunSpec common model does not name Fronius as the manufacturer. |
 | Could not determine the Home Assistant IP. | The Modbus IP restriction choice *Restrict control to allowed hosts and allow this Home Assistant* needs the address Home Assistant reaches the inverter from, and it could not be found. |
 | Minimum update interval is 5 seconds. | The Modbus update interval is below 5 s. |
+| The grid meter power interval must be shorter than the update interval, or 0. | The grid meter power interval is set, but not below the update interval. |
 | Only an inverter announced with an IPv4 address can be added from discovery. | Add an inverter that announces an IPv6 address only by hand, with its IPv4 address. |
 | Setting up this inverter is already in progress. | Another setup dialog for this inverter, such as its discovery card, is still open; finish or close it. |
 | Invalid host address | Enter the inverter's IP address or host name. |

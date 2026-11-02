@@ -5,7 +5,7 @@
 The integration uses the same `fronius_modbus` domain. Install it over the
 earlier integration (see [[Installation and Setup]]) and restart; existing
 entries are migrated on the first start. What changes is checked against
-callifo 0.3.3. Breaking changes are listed in the
+callifo 0.3.4. Breaking changes are listed in the
 [CHANGELOG](https://github.com/Varitras/fronius_modbus/blob/main/CHANGELOG.md).
 
 ### What stays
@@ -18,6 +18,13 @@ callifo 0.3.3. Breaking changes are listed in the
   technician token is stored, otherwise the customer role.
 - Both entities where two of them shared a unique id, and the sensors of MPPT
   strings that are dark at the update.
+- The module temperatures of callifo 0.3.3 and later (`AC Module Temperature`,
+  `DC Module Temperature`, `Battery Module Temperature`); they continue as
+  `AC module 1 temperature`, `DC module temperature (3)` and
+  `DC or battery module temperature`.
+- The entities whose unique ids the callifo 0.3.4-rc2 pre-release wrote in
+  lowercase. Where that version left the earlier entity beside its own, the
+  earlier one is kept with its history; the other goes.
 
 Coming straight from 0.2.7 or older, the MPPT and storage module sensors
 (`mppt1_power`, `mppt1_lfte` and the like) come back under new entity IDs, as
